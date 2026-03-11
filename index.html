@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cognitive Resilience - Stress Management</title>
+    <!-- Use vanilla CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js for progress chart -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Modern Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header" onclick="navigateTo('home-section')" style="cursor: pointer;" title="Go to Home">
+                <i class="fas fa-brain logo-icon"></i>
+                <h2>CALM MIND</h2>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-target="home-section"><i class="fas fa-home"></i> <span>Home</span></li>
+                <li data-target="dashboard-section"><i class="fas fa-chart-line"></i> <span>Dashboard</span></li>
+                <li data-target="strategies-section"><i class="fas fa-lightbulb"></i> <span>Strategies</span></li>
+                <li data-target="techniques-section"><i class="fas fa-spa"></i> <span>Techniques</span></li>
+                <li data-target="about-section"><i class="fas fa-users"></i> <span>About Team 8</span></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header (Mobile Toggle & User Profile) -->
+            <header class="top-header">
+                <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=Student&background=e0f2fe&color=0284c7" alt="User Avatar" class="avatar">
+                    <span>Student Profile</span>
+                </div>
+            </header>
+
+            <!-- Sections Container -->
+            <div class="sections-container">
+                
+                <!-- 1. Home Section -->
+                <section id="home-section" class="content-section active">
+                    <div class="hero">
+                        <div class="hero-text">
+                            <h1>Building Cognitive Resilience for Stress Management</h1>
+                            <p>Discover practical strategies to manage academic stress, enhance well-being, and build long-lasting mental toughness throughout your student journey.</p>
+                            <button class="cta-btn" onclick="navigateTo('dashboard-section')">View Dashboard</button>
+                        </div>
+                        <div class="hero-image">
+                            <!-- SVG illustration representing mental wellness -->
+                            <img src="https://illustrations.popsy.co/blue/freelancer.svg" alt="Student managing stress" />
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. Dashboard Section -->
+                <section id="dashboard-section" class="content-section">
+                    <h2 class="section-title">Your Dashboard</h2>
+                    <p class="section-desc">Track and manage your daily mental wellness progress.</p>
+                    
+                    <div class="dashboard-grid">
+                        <!-- Stress Level Tracker -->
+                        <div class="card stress-tracker">
+                            <h3><i class="fas fa-heartbeat"></i> Stress Level Tracker</h3>
+                            <div class="progress-bar-container">
+                                <div class="progress-label"><span>Current Stress</span> <span>65%</span></div>
+                                <div class="progress-track">
+                                    <div class="progress-fill warning" style="width: 65%;"></div>
+                                </div>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div class="progress-label"><span>Energy Level</span> <span>40%</span></div>
+                                <div class="progress-track">
+                                    <div class="progress-fill low" style="width: 40%;"></div>
+                                </div>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div class="progress-label"><span>Focus & Engagement</span> <span>80%</span></div>
+                                <div class="progress-track">
+                                    <div class="progress-fill good" style="width: 80%;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Daily Resilience Tips -->
+                        <div class="card daily-tips">
+                            <h3><i class="fas fa-calendar-day"></i> Daily Resilience Tip</h3>
+                            <div class="tip-content">
+                                <blockquote>
+                                    "Take a 5-minute break every 25 minutes of studying to keep your mind fresh and reduce cognitive load."
+                                </blockquote>
+                                <span class="tip-author">- The Pomodoro Technique</span>
+                            </div>
+                        </div>
+
+                        <!-- Student Progress Chart -->
+                        <div class="card progress-chart">
+                            <h3><i class="fas fa-chart-bar"></i> Student Progress Chart</h3>
+                            <div class="chart-container">
+                                <canvas id="resilienceChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Quick Techniques -->
+                        <div class="card quick-techniques">
+                            <h3><i class="fas fa-bolt"></i> Quick Actions</h3>
+                            <ul class="action-list">
+                                <li>
+                                    <span class="action-icon"><i class="fas fa-wind"></i></span>
+                                    <div class="action-text">
+                                        <h4>Breathe</h4>
+                                        <p>1 Min Box Breathing</p>
+                                    </div>
+                                    <button class="action-btn"><i class="fas fa-play"></i></button>
+                                </li>
+                                <li>
+                                    <span class="action-icon"><i class="fas fa-music"></i></span>
+                                    <div class="action-text">
+                                        <h4>Listen</h4>
+                                        <p>Lo-Fi Focus Beats</p>
+                                    </div>
+                                    <button class="action-btn"><i class="fas fa-play"></i></button>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. Cognitive Resilience Strategies Section -->
+                <section id="strategies-section" class="content-section">
+                    <h2 class="section-title">Cognitive Resilience Strategies</h2>
+                    <p class="section-desc">Core strategies to build a resilient mindset and overcome academic challenges.</p>
+                    <div class="cards-grid">
+                        <div class="feature-card">
+                            <div class="card-icon"><i class="fas fa-smile"></i></div>
+                            <h3>Positive Thinking</h3>
+                            <p>Reframing negative thoughts into constructive challenges, shifting focus from distress to growth opportunities.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="card-icon"><i class="fas fa-bullseye"></i></div>
+                            <h3>Goal Setting</h3>
+                            <p>Breaking large academic tasks into smaller, manageable milestones to maintain motivation and clarity.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="card-icon"><i class="fas fa-balance-scale"></i></div>
+                            <h3>Emotional Regulation</h3>
+                            <p>Understanding and managing intense feelings to respond thoughtfully rather than react impulsively to stress.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="card-icon"><i class="fas fa-om"></i></div>
+                            <h3>Mindfulness</h3>
+                            <p>Staying present in the moment without judgment, reducing anxiety commonly associated with future deadlines.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. Stress Management Techniques Section -->
+                <section id="techniques-section" class="content-section">
+                    <h2 class="section-title">Stress Management Techniques</h2>
+                    <p class="section-desc">Practical, actionable techniques you can easily apply in your daily routine.</p>
+                    <div class="cards-grid">
+                        <div class="feature-card technique-card">
+                            <div class="card-icon"><i class="fas fa-lungs"></i></div>
+                            <h3>Deep Breathing</h3>
+                            <p>Activate your parasympathetic nervous system with 4-7-8 breathing exercises to instantly calm your mind.</p>
+                        </div>
+                        <div class="feature-card technique-card">
+                            <div class="card-icon"><i class="fas fa-hourglass-half"></i></div>
+                            <h3>Time Management</h3>
+                            <p>Use task prioritization matrices and structured schedules to prevent last-minute cramming and burnout.</p>
+                        </div>
+                        <div class="feature-card technique-card">
+                            <div class="card-icon"><i class="fas fa-running"></i></div>
+                            <h3>Exercise</h3>
+                            <p>Release endorphins and reduce cortisol levels through regular physical activity, from walking to intensive workouts.</p>
+                        </div>
+                        <div class="feature-card technique-card">
+                            <div class="card-icon"><i class="fas fa-yin-yang"></i></div>
+                            <h3>Meditation</h3>
+                            <p>Practice guided meditation sessions to clear mental clutter, improve baseline focus, and boost overall mood.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. About / Team Section -->
+                <section id="about-section" class="content-section">
+                    <h2 class="section-title">About the Project</h2>
+                    <div class="about-container">
+                        <div class="about-info">
+                            <h3>Team 8</h3>
+                            <p>This project was built to explore and promote cognitive resilience among students. We aim to provide simple, effective tools to track stress and manage academic pressure. The platform serves as a central hub for wellness techniques uniquely tailored for student success.</p>
+                        </div>
+                        <div class="team-list">
+                            <h3>Team Members</h3>
+                            <ul>
+                                <li><i class="fas fa-user-graduate"></i> K Pavan Kumar</li>
+                                <li><i class="fas fa-user-graduate"></i> Jaswanth Rao K B</li>
+                                <li><i class="fas fa-user-graduate"></i> S Vishwa</li>
+                                <li><i class="fas fa-user-graduate"></i> M Abhinav</li>
+                                <li><i class="fas fa-user-graduate"></i> M Krishna Vamshi</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+    
+    <!-- External JavaScript File -->
+    <script src="script.js"></script>
+</body>
+</html>
